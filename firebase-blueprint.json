@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user basic information and global settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Resume": {
+      "title": "Resume",
+      "description": "Contains resume data including sections and styling information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "personalInfo": {
+          "type": "object",
+          "properties": {
+            "fullName": { "type": "string" },
+            "email": { "type": "string" },
+            "phone": { "type": "string" },
+            "address": { "type": "string" },
+            "photoURL": { "type": "string" },
+            "jobTitle": { "type": "string" },
+            "website": { "type": "string" }
+          }
+        },
+        "summary": { "type": "string" },
+        "experience": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "education": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "projects": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "certifications": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "templateId": { "type": "string" },
+        "themeColor": { "type": "string" },
+        "fontFamily": { "type": "string" },
+        "lastModified": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/resumes/{resumeId}": {
+      "schema": "Resume",
+      "description": "Resume documents owned by users"
+    }
+  }
+}
